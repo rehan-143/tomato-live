@@ -1,0 +1,13 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+  app:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: local-only-secret
+      ENABLE_EVAL: "true"
+      DEMO_PASSWORD: demo-pass-123
+    depends_on: [redis]
