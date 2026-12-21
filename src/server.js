@@ -392,6 +392,7 @@ app.set('trust proxy', 1);
         password: pw,
         ...(role === 'restaurant' && {lat: 28.75, lng: 77.117})
       });
+  if (pw) for (const role of ['admin', 'customer', 'restaurant', 'rider']) await db.hset('user:' + await db.hget('emails', role + '@demo.in'), 'password', await bcrypt.hash(pw, 10));
   require('./worker').start();
   app.listen(process.env.PORT || 3000, () => console.log('listening'));
 })();
