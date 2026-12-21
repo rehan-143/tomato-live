@@ -6,7 +6,7 @@ const { call, readyOrder, actors, ping, sleep } = require('./helpers');
   for (let i = 0; i < 200; i += 20) ids.push(...await Promise.all(Array.from({ length: 20 }, () => readyOrder(cust, shop))));
   const won = new Map(), held = new Map();
   let doubles = 0;
-  for (let round = 0; round < 90 && won.size < ids.length; round++) {
+  for (let round = 0; round < 90 && ids.some(id => !won.has(id)); round++) {
     await Promise.all(riders.map(async r => {
       await ping(r);
       const { body } = await call('GET', `/api/riders/${r.id}/offers`, r.token);
@@ -24,8 +24,8 @@ const { call, readyOrder, actors, ping, sleep } = require('./helpers');
         held.get(r.id).shift();
       }
     }));
-    console.log(`assigned ${won.size}/${ids.length}, double assignments ${doubles}`);
+    console.log(`assigned ${ids.filter(id => won.has(id)).length}/${ids.length}, double assignments ${doubles}`);
     await sleep(1000);
   }
-  process.exit(doubles || won.size < ids.length ? 1 : 0);
+  process.exit(doubles || ids.some(id => !won.has(id)) ? 1 : 0);
 })();
