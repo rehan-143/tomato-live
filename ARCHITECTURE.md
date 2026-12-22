@@ -22,3 +22,4 @@ One deployable with separate modules.
 - ETA is straight-line distance at 20 km/h plus fixed prep time.
 - A rider who goes offline after accepting is not reassigned automatically.
 - Batching prefers a rider who already holds a ready order from the same restaurant, even if another rider is slightly closer. Real route-based batching would compare drop-off distances.
+- Batching prefers a rider who already holds a ready order from the same restaurant, even if another rider is slightly closer. Real route-based batching would compare drop-off distances.
