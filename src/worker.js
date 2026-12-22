@@ -10,7 +10,15 @@ async function dispatch(id) {
   if (o.offerRider) return db.zadd('q:dispatch', +o.offerExp, id);
   const near = await db.geosearch('riders:geo', 'FROMLONLAT', o.pickupLng, o.pickupLat, 'BYRADIUS', RADIUS, 'km', 'ASC');
   const tried = new Set(await db.smembers(`order:${id}:tried`));
-  for (const rider of near) {
+  const mates = []; // batching: riders already holding an unpicked order from this restaurant go first
+  for (const r of near.slice(0, 5)) {
+    for (const oid of await db.smembers(`rider:${r}:orders`)) {
+      const [rest, st] = await db.hmget('order:' + oid, 'restaurant', 'status');
+      if (rest === o.restaurant && st === 'READY') { mates.push(r); break; }
+    }
+  }
+  const ranked = [...mates, ...near.filter(r => !mates.includes(r))];
+  for (const rider of ranked) {
     if (tried.has(rider)) continue;
     const offer = `${id}.${crypto.randomBytes(6).toString('hex')}`, exp = Date.now() + TTL;
     const res = await db.offer(id, rider, offer, Date.now(), exp);
