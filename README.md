@@ -14,8 +14,8 @@ https://tomato-live-06nw.onrender.com/docs
 
 Password on the live demo: `Rehan143`
 ## What I learned
-- Redis runs one Lua script at a time, so ______.
-- An offer expires after 30 seconds, so ______.
+"Redis runs one Lua script at a time, so two riders can't get the same order."
+"An offer expires after 30 seconds, so a late accept is rejected and the next rider is offered the order."
 ## Tracking
 SSE at `GET /api/orders/:id/track` with a Bearer header (or `?token=`). Events: snapshot, status, payment, assigned, location.
 
