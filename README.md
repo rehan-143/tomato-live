@@ -39,3 +39,6 @@ When an order is READY, riders (among the 5 nearest) who already hold an unpicke
 
 ## Bonus: batching
 When an order is READY, riders (among the 5 nearest) who already hold an unpicked order from the same restaurant are offered it first, up to their capacity of 2. This is a simple rule, not route optimisation.
+
+## Bonus: batching
+When an order is READY, riders (among the 5 nearest) who already hold an unpicked order from the same restaurant are offered it first, up to their capacity of 2. This is a simple rule, not route optimisation.
