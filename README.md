@@ -13,7 +13,9 @@ https://tomato-live-06nw.onrender.com/docs
 `admin@demo.in`, `customer@demo.in`, `restaurant@demo.in`, `rider@demo.in`
 
 Password on the live demo: `Rehan143`
-
+## What I learned
+- Redis runs one Lua script at a time, so ______.
+- An offer expires after 30 seconds, so ______.
 ## Tracking
 SSE at `GET /api/orders/:id/track` with a Bearer header (or `?token=`). Events: snapshot, status, payment, assigned, location.
 
